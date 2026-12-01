@@ -4,7 +4,7 @@ A German laboratory/project report starter using `mcidoc` and `mci-template.sty`
 
 ## Start
 
-Copy this entire folder, including `.latexmkrc`. Edit these files:
+Copy this entire folder, including `.latexmkrc` and `.vscode`. Edit these files:
 
 | File | What to change |
 | --- | --- |
@@ -26,6 +26,8 @@ latexmk main.tex
 ```
 
 Open `main.pdf`. The configuration selects LuaLaTeX and runs Biber automatically. Alternatively, run `lualatex main.tex`, `biber main`, then `lualatex main.tex` twice. On Overleaf, upload the whole folder, select `main.tex` and choose LuaLaTeX.
+
+In VS Code with LaTeX Workshop, open this folder (or the distribution root), open `main.tex` and press **Ctrl+Alt+B**. The included `.vscode/settings.json` selects **latexmk (LuaLaTeX)** for manual and automatic builds. If settings were added while the editor was open, run **Developer: Reload Window** once. Change `latex-workshop.latex.autoBuild.run` to `onSave` or `never` to adjust automatic building.
 
 After a successful build, `latexmk -c main.tex` removes auxiliary files and preserves the PDF.
 
@@ -77,7 +79,7 @@ For bioscience formatting, enable `\MCIBiosciencetrue`: place citations before p
 
 ## Layout and required files
 
-`mci-template.sty` supplies typography, references, page numbering and report-cover fixes. Keep it beside the unchanged `mcidoc.cls`. Adjust typography there or add overrides in `preamble.tex`.
+The creator's typography is retained throughout: Gudea body text, native heading/monospaced fonts, 1.5 line spacing and small captions with bold labels. `mci-template.sty` supplies the custom report cover, references, page numbering and compatibility fixes, while retaining the template's body margins. Keep it beside the unchanged `mcidoc.cls`. Add document-specific overrides in `preamble.tex`.
 
 The main text starts at Arabic 1. Figure/table lists, symbols and appendix follow the bibliography and continue the front-matter Roman numbering. Keep `\MCIPrintBackMatter` before those sections. Remove the corresponding `\input` lines from `main.tex` if symbols or an appendix are unnecessary.
 

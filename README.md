@@ -1,6 +1,8 @@
 # MCI LaTeX templates
 
-Reusable report, thesis and calculation-notes starters based on `mcidoc`. Each folder builds independently.
+Reusable report, thesis and calculation-notes starters. Each folder builds independently.
+
+These starters build on the [`mcidoc` class](https://github.com/dTmC0945/C-MCI-LaTeX-Class-mcidoc) by **D. T. McGuiness**. Thank you for creating the `mcidoc` class. The original class is included unchanged; the accompanying support packages and starter files are separate additions.
 
 | Template | Main document | Preview | Instructions |
 | --- | --- | --- | --- |
@@ -10,7 +12,7 @@ Reusable report, thesis and calculation-notes starters based on `mcidoc`. Each f
 
 ## Quick start
 
-1. Copy the complete `report`, `thesis` or `notes` folder, including its hidden `.latexmkrc` file.
+1. Copy the complete `report`, `thesis` or `notes` folder, including its hidden `.latexmkrc` file and `.vscode` folder.
 2. Edit `metadata.tex`: title, full author name(s), student ID(s), course or study program, supervisor and date. Select `BSc` or `MSc` for a thesis.
 3. Replace the draft chapters in `sections/`, summaries in `frontmatter.tex` and source placeholder in `references.bib`. The numerical examples are synthetic.
 4. Compile from the copied folder:
@@ -49,6 +51,20 @@ On Windows, templates can also be built from the distribution root:
 .\build.ps1 -Template notes
 ```
 
+### VS Code and LaTeX Workshop
+
+Open the distribution root or a copied template folder with **File > Open Folder**. Keep the `.vscode` folder when copying a starter: each template includes its own workspace settings.
+
+1. Open the desired template's `main.tex`.
+2. Press **Ctrl+Alt+B**, or run **LaTeX Workshop: Build with recipe** from the Command Palette and choose **latexmk (LuaLaTeX)**.
+3. Open `main.pdf`, or run **LaTeX Workshop: View LaTeX PDF file**.
+
+The bundled `.vscode/settings.json` selects LuaLaTeX explicitly, runs the build from the document's folder and keeps the PDF beside `main.tex`. Latexmk reads that folder's `.latexmkrc`, runs Biber where needed and resolves references. Both manual and automatic builds use the same recipe. Some other recipes pass `-pdf`, which selects pdfLaTeX and overrides the engine configured in `.latexmkrc`.
+
+Automatic builds run when a dependency changes on disk. Set `latex-workshop.latex.autoBuild.run` to `onSave` to build on saving a `.tex` file, or `never` for manual builds only. If VS Code was already open when these settings were added, run **Developer: Reload Window** once.
+
+If a build still fails, open **View > Output** and select **LaTeX Workshop** for the selected command, or **LaTeX Compiler** for the TeX error. A `latexmk`/`lualatex` command-not-found error means the TeX installation must be available on VS Code's PATH; restart VS Code after installing or changing it.
+
 ## Files to edit
 
 | File or folder | Purpose |
@@ -64,7 +80,56 @@ On Windows, templates can also be built from the distribution root:
 | `mci-template.sty` | Template typography, helper commands and class compatibility fixes |
 | `mcidoc.cls` | Original class; customize through the other files |
 
-The support-package copies are independent. The thesis package uses the class's Gudea font and native layout for opening pages; its main text uses TeX Gyre Heros. The report uses TeX Gyre Heros throughout. Body line spacing is 1.2; thesis front-matter spacing is 1.5. Change typography in the relevant `mci-template.sty`, or add suitable overrides in `preamble.tex`.
+The support-package copies are independent. Report and thesis retain the creator's font families (Gudea body text and the native heading/monospaced fonts), 1.5 line spacing and caption typography throughout. The thesis also retains the creator's opening-page layout. Notes keeps its compact TeX Gyre Heros layout at 11 pt with 1.15 spacing. Add document-specific typography overrides in `preamble.tex`, or adjust the relevant support package.
+
+## What comes from mcidoc, and what these templates add
+
+The bundled `mcidoc.cls` is unchanged. The class supplies the document modes, KOMA-Script document foundation, `\SetMCI` metadata, BSc/MSc degree wording, native covers, thesis declarations, abstract and acknowledgment support, embargo and company/double-degree options. German/English branches and packages such as Babel and `siunitx` also originate in the class. These starters configure those features and adapt their output through separate support packages.
+
+### Report and thesis support
+
+| Area | Template changes or additions |
+| --- | --- |
+| Typography | Retain the class's Gudea body font, native heading/monospaced fonts, 1.5 line spacing and small captions with bold labels. Keep template body margins of 28 mm left and 25 mm right/top/bottom, plus protection against isolated lines. Unicode punctuation mapping supports the native T1 fonts. |
+| Thesis opening pages | Retain the creator's cover and native declaration/abstract appearance. Add centered Roman page numbers. Abstract selection remains German + English for `DE`, and English only for `EN`. |
+| Report cover | Replace the native cover with a bilingual layout for title, course, cohort, report type, author(s), student ID(s), supervisor, optional group and submission date. Add the optional `MCISummary` environment. |
+| Numbering and order | Use an unnumbered cover, Roman front matter and main text starting at Arabic 1. Move figure/table lists from the native position after the contents to after the bibliography. Continue the Roman sequence through lists, symbols and appendix with `\MCIPrintBackMatter`. |
+| Headers and footers | Configure chapter/section running headings, author name and page number; truncate long headings and names to fit. |
+| Language | Apply the configured document language and decimal formatting consistently. Add `\MCIText{Deutsch}{English}`; source prose and sample headings still need translation. |
+| Bibliography | Load `biblatex` with Biber and IEEE numeric references in citation order. Print the bibliography explicitly in `main.tex` and disable the thesis class's automatic bibliography to avoid duplicate output. |
+| Citations and quotations | Add `\mcicite` with superscript citations by default, `\mciquote` for short quotations and `mcilongquote` for longer quotations. |
+| References and captions | Add `\figref`, `\tabref` and `\eqnref`, abbreviated reference labels and figure/table lists in the contents. Retain the class's placement of table captions above tables and figure captions below figures. |
+| Writing options | Add `\offen{...}` for draft placeholders and `mcimethods` for methods text. `\MCIBiosciencetrue` selects baseline citation brackets and ragged-right methods; course-specific citation styles and prose conventions still require the appropriate content/settings. |
+
+These formatting choices are starter defaults, not additional requirements imposed by `mcidoc`. The report and thesis copies of `mci-template.sty` differ and belong with their respective folders.
+
+### Calculation notes support
+
+The class's native Notes mode has a separate cover and lecture-note layout. `notes/notes-template.sty` adapts it for assignments by adding:
+
+- A compact first-page heading with course, sheet number, author, student ID and due date, followed immediately by the problems.
+- Numbered `exercise` environments, optional problem titles, `\given`, `\find`, `\solution` and boxed `\result{...}` commands.
+- Equation numbering per exercise, such as `(1.1)` and `(2.1)`.
+- TeX Gyre Heros at 11 pt, 1.15 line spacing, compact equation spacing and running headings/footers.
+- German/English selection and `\NotesText{Deutsch}{English}`.
+- Optional contents, disabled by default, and a default build without bibliography processing.
+
+### Compatibility fixes
+
+The support packages also handle these upstream class problems:
+
+- An unscoped report `\clearpage` redefinition that can omit body content from the PDF.
+- A stale author value in the thesis declaration.
+- Undefined legacy metadata commands on the German report cover.
+- The missing `tabularx` dependency and literal `a` in the English report supervisor field.
+- Report contents/list switches incorrectly reading thesis settings.
+- English report language selection not being applied to Babel.
+
+Keep the corresponding support package loaded to retain these fixes; they do not modify `mcidoc.cls`.
+
+### Project and build files
+
+The distribution adds independently usable folders, separated metadata/front matter/chapters, symbol and appendix starters, synthetic worked examples, figure/data folders, per-template READMEs and [the class guide](mcidoc-guide.md). Each `.latexmkrc` selects LuaLaTeX, resolves references and cleans generated files; report/thesis builds also run Biber. `.vscode/settings.json` selects the LuaLaTeX recipe for LaTeX Workshop in the distribution and each standalone starter. `build.ps1` builds one or all starters on Windows, and `.gitignore` excludes temporary build artifacts. Upstream attribution and license notices are retained.
 
 ## English language
 

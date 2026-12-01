@@ -6,10 +6,6 @@
   \PackageError{mci-template}{Use LuaLaTeX}{Compile with latexmk main.tex.}
 \fi
 % Typography and packages
-\RequirePackage{fontspec}
-\setmainfont{TeX Gyre Heros}
-\setsansfont{TeX Gyre Heros}
-\setmonofont{Latin Modern Mono}
 \RequirePackage{tabularx}
 \RequirePackage{booktabs}
 \RequirePackage{longtable}
@@ -22,7 +18,7 @@
 \RequirePackage[backend=biber,style=ieee,sorting=none]{biblatex}
 \RequirePackage[unicode,hidelinks,pdfpagelabels]{hyperref}
 \RequirePackage{bookmark}
-% Map Unicode punctuation to T1 text commands in front matter.
+% Map Unicode punctuation to the class's T1 text fonts.
 \RequirePackage{newunicodechar}
 \newunicodechar{ß}{\ss}
 \newunicodechar{–}{\textendash}
@@ -54,10 +50,9 @@
   \renewcommand{\tablename}{Tab.}%
 }
 \KOMAoptions{listof=totoc,bibliography=totoc,numbers=noenddot}
-\setstretch{1.2}
 \geometry{a4paper,left=28mm,right=25mm,top=25mm,bottom=25mm,
-          headheight=16pt,headsep=8mm,footskip=12mm}
-\captionsetup{font=small,labelfont=normalfont}
+          headheight=18pt,headsep=8mm,footskip=12mm}
+\setlength{\footheight}{18pt}
 \floatsetup[table]{capposition=top}
 \floatsetup[figure]{capposition=bottom}
 \clubpenalty=10000
@@ -127,25 +122,6 @@
   \clearpage}
 
 % Class-native thesis front matter
-\newif\ifmci@creatorfront
-% Override fontspec encoding hooks only inside front matter.
-\AddToHook{rmfamily}[mci-creator-front]{%
-  \ifmci@creatorfront\fontencoding{T1}\fi}
-\AddToHook{sffamily}[mci-creator-front]{%
-  \ifmci@creatorfront\fontencoding{T1}\fi}
-\AddToHook{ttfamily}[mci-creator-front]{%
-  \ifmci@creatorfront\fontencoding{T1}\fi}
-\DeclareHookRule{rmfamily}{mci-creator-front}{after}{fontspec}
-\DeclareHookRule{sffamily}{mci-creator-front}{after}{fontspec}
-\DeclareHookRule{ttfamily}{mci-creator-front}{after}{fontspec}
-\newcommand*{\mci@creatorfonts}{%
-  \mci@creatorfronttrue
-  \renewcommand*{\encodingdefault}{T1}%
-  \renewcommand*{\rmdefault}{Gudea-TLF}%
-  \renewcommand*{\sfdefault}{cmss}%
-  \renewcommand*{\ttdefault}{cmtt}%
-  \renewcommand*{\bfdefault}{bx}%
-  \normalfont\setstretch{1.5}}
 \newcommand*{\ps@mcifront}{%
   \let\@oddhead\@empty\let\@evenhead\@empty
   \def\@oddfoot{\hfil\normalfont\thepage\hfil}%
@@ -186,7 +162,6 @@
 \RenewDocumentCommand{\Th@Preamble}{O{}}{%
   \savegeometry{mci-thesis-body}%
   \begingroup
-    \mci@creatorfonts
     \mci@cover
     \loadgeometry{mci-creator-front}%
     \pagestyle{mcifront}%

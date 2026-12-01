@@ -4,7 +4,7 @@ A German bachelor's/master's thesis starter using `mcidoc` and `mci-template.sty
 
 ## Start
 
-Copy this entire folder, including `.latexmkrc`. Edit these files:
+Copy this entire folder, including `.latexmkrc` and `.vscode`. Edit these files:
 
 | File | What to change |
 | --- | --- |
@@ -28,6 +28,8 @@ latexmk main.tex
 ```
 
 Open `main.pdf`. The configuration selects LuaLaTeX and runs Biber automatically. Alternatively, run `lualatex main.tex`, `biber main`, then `lualatex main.tex` twice. On Overleaf, upload the whole folder, select `main.tex` and choose LuaLaTeX.
+
+In VS Code with LaTeX Workshop, open this folder (or the distribution root), open `main.tex` and press **Ctrl+Alt+B**. The included `.vscode/settings.json` selects **latexmk (LuaLaTeX)** for manual and automatic builds. If settings were added while the editor was open, run **Developer: Reload Window** once. Change `latex-workshop.latex.autoBuild.run` to `onSave` or `never` to adjust automatic building.
 
 After a successful build, `latexmk -c main.tex` removes auxiliary files and preserves the PDF.
 
@@ -79,7 +81,7 @@ For bioscience formatting, enable `\MCIBiosciencetrue`: move citations before pu
 
 ## Structure and appearance
 
-The opening pages use the class's Gudea font, native declaration/abstract layout and 1.5 spacing, with centered Roman page numbers. The main text uses TeX Gyre Heros and 1.2 spacing. Adjust typography in `mci-template.sty` or add overrides in `preamble.tex`.
+The creator's typography is retained throughout: Gudea body text, native heading/monospaced fonts, 1.5 line spacing and small captions with bold labels. The opening pages retain the native declaration/abstract layout with centered Roman page numbers. The support package keeps the template's body margins, compatibility fixes and writing helpers. Add document-specific overrides in `preamble.tex`.
 
 The main text starts at Arabic 1. The bibliography is printed explicitly in `main.tex`; leave `Thesis/Bibliography/Print = unset` to avoid duplicate output. `\MCIPrintBackMatter` prints enabled figure/table lists and resumes Roman numbering for lists, symbols and appendix. Disable unused lists in `Thesis/ToC`, and remove unused symbol/appendix inputs from `main.tex`.
 

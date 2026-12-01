@@ -5,10 +5,6 @@
   \PackageError{mci-template}{Use LuaLaTeX}{Compile with latexmk main.tex.}
 \fi
 % Typography and packages
-\RequirePackage{fontspec}
-\setmainfont{TeX Gyre Heros}
-\setsansfont{TeX Gyre Heros}
-\setmonofont{Latin Modern Mono}
 \RequirePackage{tabularx}
 \RequirePackage{booktabs}
 \RequirePackage{longtable}
@@ -21,6 +17,16 @@
 \RequirePackage[backend=biber,style=ieee,sorting=none]{biblatex}
 \RequirePackage[unicode,hidelinks,pdfpagelabels]{hyperref}
 \RequirePackage{bookmark}
+% Map Unicode punctuation to the class's T1 text fonts.
+\RequirePackage{newunicodechar}
+\newunicodechar{ß}{\ss}
+\newunicodechar{–}{\textendash}
+\newunicodechar{—}{\textemdash}
+\newunicodechar{‘}{\textquoteleft}
+\newunicodechar{’}{\textquoteright}
+\newunicodechar{“}{\textquotedblleft}
+\newunicodechar{”}{\textquotedblright}
+\newunicodechar{„}{\quotedblbase}
 
 % Language and document settings
 \providecommand{\MCISubmissionDate}{OFFEN: Abgabedatum}
@@ -44,10 +50,9 @@
   \renewcommand{\tablename}{Tab.}%
 }
 \KOMAoptions{listof=totoc,bibliography=totoc,numbers=noenddot}
-\setstretch{1.2}
 \geometry{a4paper,left=28mm,right=25mm,top=25mm,bottom=25mm,
-          headheight=16pt,headsep=8mm,footskip=12mm}
-\captionsetup{font=small,labelfont=normalfont}
+          headheight=18pt,headsep=8mm,footskip=12mm}
+\setlength{\footheight}{18pt}
 \floatsetup[table]{capposition=top}
 \floatsetup[figure]{capposition=bottom}
 \clubpenalty=10000
@@ -163,7 +168,7 @@
   \TableOfContents
   \mci@mainmatter}
 \renewcommand{\chapterformat}{%
-  {\color{black!80}\fontsize{20pt}{20pt}\selectfont\chapapp\enspace
+  {\color{mci2}\fontsize{20pt}{20pt}\selectfont\chapapp\enspace
     {\fontsize{80pt}{80pt}\selectfont\thechapter}}}
 
 \endinput

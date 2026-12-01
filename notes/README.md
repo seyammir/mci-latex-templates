@@ -4,12 +4,14 @@ A compact `mcidoc` Notes starter for calculation assignments and worked exercise
 
 ## Start
 
-1. Copy this entire folder, including `.latexmkrc` and the attribution/license notices.
+1. Copy this entire folder, including `.latexmkrc`, `.vscode` and the attribution/license notices.
 2. Edit `metadata.tex`: full name, student ID, title, course, sheet number and due date.
 3. Replace the two worked examples in `exercises.tex` with your assignment.
 4. Run `latexmk main.tex` from this folder and open `main.pdf`.
 
 A recent TeX Live, MacTeX or MiKTeX installation with LuaLaTeX and latexmk is required. Biber is not needed for ordinary calculations. Without latexmk, run `lualatex main.tex` twice. On Overleaf, select `main.tex` and LuaLaTeX.
+
+In VS Code with LaTeX Workshop, open this folder (or the distribution root), open `main.tex` and press **Ctrl+Alt+B**. The included `.vscode/settings.json` selects **latexmk (LuaLaTeX)** for manual and automatic builds. If settings were added while the editor was open, run **Developer: Reload Window** once. Change `latex-workshop.latex.autoBuild.run` to `onSave` or `never` to adjust automatic building.
 
 ## Add a problem
 
