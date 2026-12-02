@@ -12,6 +12,7 @@ Copy this entire folder, including `.latexmkrc` and `.vscode`. Edit these files:
 | `frontmatter.tex` | Optional report summary; remove its environment if unnecessary |
 | `sections/` | Chapter content, symbol overview and appendix |
 | `references.bib` | Replace the placeholder with verified sources |
+| `code/` | Replace the example Python/C++ files with relevant source code |
 | `main.tex` | Add, remove or reorder chapter inputs |
 | `preamble.tex` | Additional packages, bibliography files and settings |
 
@@ -77,9 +78,37 @@ Figures use a centered `figure` environment with a caption below the graphic. Ta
 
 For bioscience formatting, enable `\MCIBiosciencetrue`: place citations before punctuation, write methods/results in the past tense and use `mcimethods` for ragged-right methods. Apply any prescribed course citation style separately.
 
+## Source-code listings
+
+`mcidoc` already loads `listings` and selects its `mainStyle`, which supplies syntax highlighting, line numbers, a frame and captions above the code. The appendix demonstrates Python and C++ using the example source files in `code/`. Both programs print `80.0 ohm`; their inputs are illustrative, not measurements. LaTeX displays the files without executing them, so a Python interpreter or C++ compiler is not needed to build the document.
+
+Include an external file with a language, caption and label:
+
+```latex
+\lstinputlisting[
+  language=Python,
+  caption={Resistance calculation},
+  label={lst:resistance}
+]{code/resistance.py}
+```
+
+Use `language=C++` for C++, or select another language supported by `listings`. The appendix uses `float=htbp` to keep each short example together; omit that option for long listings that should break across pages. Reference the result with `Listing~\ref{lst:resistance}`. The supplied appendix uses `\MCIText{Deutsch}{English}` for bilingual captions.
+
+For short code embedded directly in a `.tex` file:
+
+```latex
+\begin{lstlisting}[language=Python,caption={Resistance calculation},label={lst:inline}]
+voltage_v = 12.0
+current_a = 0.150
+print(voltage_v / current_a)
+\end{lstlisting}
+```
+
+Use `\lstinline[language=Python]|voltage_v / current_a|` for inline code. An optional `\lstlistoflistings` can be placed with the other back-matter lists. Replace the demonstration files with the code relevant to the submission and cite any external code.
+
 ## Layout and required files
 
-The creator's typography is retained throughout: Gudea body text, native heading/monospaced fonts, 1.5 line spacing and small captions with bold labels. `mci-template.sty` supplies the custom report cover, references, page numbering and compatibility fixes, while retaining the template's body margins. Keep it beside the unchanged `mcidoc.cls`. Add document-specific overrides in `preamble.tex`.
+The creator's typography is retained throughout: Gudea body text, native heading/monospaced fonts, 1.5 line spacing and small captions with bold labels. `mci-template.sty` supplies references, page numbering and report-cover compatibility fixes, while retaining the template's body margins. The cover follows the creator's blue title, spacing and bottom metadata-block arrangement, keeping the template's German/English field names, course/cohort order, report type, optional group and submission date. Keep it beside the unchanged `mcidoc.cls`. Add document-specific overrides in `preamble.tex`.
 
 The main text starts at Arabic 1. Figure/table lists, symbols and appendix follow the bibliography and continue the front-matter Roman numbering. Keep `\MCIPrintBackMatter` before those sections. Remove the corresponding `\input` lines from `main.tex` if symbols or an appendix are unnecessary.
 

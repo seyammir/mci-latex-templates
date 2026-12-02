@@ -42,6 +42,20 @@ Set `Language = EN` in `metadata.tex` for English labels and decimal points. Tra
 
 Change `\NotesContentsfalse` to `\NotesContentstrue` for a contents page followed by problems starting at Arabic page 1. The contents pages use Roman numbers and do not list themselves. Contents are off by default for short assignments.
 
+## Optional code listings
+
+The class already loads `listings`; short programming calculations can be added without changing the compact notes layout:
+
+```latex
+\begin{lstlisting}[language=Python,caption={Resistance calculation},label={lst:resistance}]
+voltage_v = 12.0
+current_a = 0.150
+print(voltage_v / current_a)
+\end{lstlisting}
+```
+
+Use `language=C++` for C++, `Listing~\ref{lst:resistance}` for a reference, or `\lstinputlisting[language=Python]{filename.py}` to include a source file. Listings display code without running it. The default exercise sheet does not include code examples.
+
 ## Files and customization
 
 | File | Purpose |

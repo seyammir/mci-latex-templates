@@ -7,3 +7,34 @@ Der Anhang wird im Haupttext an der passenden Stelle referenziert,
 beispielsweise als Anhang~\ref{app:records}. Externe Unterlagen erhalten
 einen Quellenverweis. Die römische Seitenzählung wird aus dem vorderen
 Dokumentteil fortgesetzt.
+
+\section{\MCIText{Programmcode}{Source code}}
+\label{sec:code-examples}
+
+\MCIText{%
+Die Listings~\ref{lst:python-resistance} und~\ref{lst:cpp-resistance}
+zeigen dieselbe Widerstandsberechnung in Python und C++.
+Die Spannung $U=\qty{12.0}{\volt}$ und der Strom $I=\qty{0.150}{\ampere}$
+sind frei gewählte Eingabewerte, keine Messdaten.
+Beide Programme berechnen $R=U/I$ und geben \texttt{80.0 ohm} aus.%
+}{%
+Listings~\ref{lst:python-resistance} and~\ref{lst:cpp-resistance}
+show the same resistance calculation in Python and C++.
+The voltage $U=\qty{12.0}{\volt}$ and current $I=\qty{0.150}{\ampere}$
+are illustrative inputs, not measurements.
+Both programs calculate $R=U/I$ and print \texttt{80.0 ohm}.%
+}
+
+\lstinputlisting[
+  language=Python,
+  float=htbp,
+  caption={\MCIText{Widerstandsberechnung mit Python}{Resistance calculation in Python}},
+  label={lst:python-resistance}
+]{code/resistance.py}
+
+\lstinputlisting[
+  language=C++,
+  float=htbp,
+  caption={\MCIText{Widerstandsberechnung mit C++}{Resistance calculation in C++}},
+  label={lst:cpp-resistance}
+]{code/resistance.cpp}

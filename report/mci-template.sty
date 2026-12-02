@@ -127,33 +127,41 @@
 \RenewDocumentCommand{\MakeTitlePage}{}{%
   \newgeometry{margin=3cm,top=3cm}%
   \begin{titlepage}
-    \raggedright
-    \setlength{\parindent}{0pt}%
-    \setlength{\parfillskip}{0pt plus 1fil}%
-    {\large MCI\enspace\textbar\enspace
-      \MCIText{Die Unternehmerische Hochschule}{The Entrepreneurial School}%
-      \textsuperscript{\textregistered}\hfill\Global@Degree\par}
-    \vspace{18mm}
-    {\Huge\bfseries\Global@Title\par}
-    \vspace{10mm}
-    {\Large\Report@Lecture\par}
-    \vspace{5mm}
-    {\large\MCIText{Jahrgang}{Cohort}: \Report@Cohort\par}
-    \vspace{5mm}
-    {\large\ifthenelse{\equal{\Report@Mode}{Lab}}%
-      {\MCIText{Laborbericht}{Laboratory report}}%
-      {\MCIText{Projektbericht}{Project report}}\par}
-    \vfill
-    \rule{\linewidth}{0.4pt}\par
-    \renewcommand{\arraystretch}{1.35}%
-    \begin{tabularx}{\linewidth}{@{}p{0.32\linewidth}X@{}}
-      \MCIText{Verfasst von}{Author(s)} & \Student@Name \\
-      \MCIText{Matrikelnummer(n)}{Student ID(s)} & \Global@StudentID \\
-      \MCIText{Betreuung}{Supervisor} & \Report@Supervisor@Name \\
-      \ifthenelse{\equal{\Report@Group}{unset}}{}{%
-        \MCIText{Gruppe}{Group} & \Report@Group \\}
-      \MCIText{Abgabedatum}{Submission date} & \MCISubmissionDate \\
-    \end{tabularx}
+    \begin{flushleft}
+      \begingroup
+        \large
+        MCI\enspace\textbar\enspace
+        \MCIText{Die Unternehmerische Hochschule}{The Entrepreneurial School}%
+        \textsuperscript{\textregistered}%
+        \hfill\textcolor{gray!75!black}{\Global@Degree}\\[5mm]
+        \begin{minipage}[t]{\linewidth}
+          \setstretch{1}\raggedright
+          \Huge\bfseries\color{mci2}\Global@Title\par
+        \end{minipage}%
+      \endgroup\\[1cm]
+      {\Large\Report@Lecture}\\[\baselineskip]
+      {\large\MCIText{Jahrgang}{Cohort}: \Report@Cohort}\\[\baselineskip]
+      {\large\ifthenelse{\equal{\Report@Mode}{Lab}}%
+        {\MCIText{Laborbericht}{Laboratory report}}%
+        {\MCIText{Projektbericht}{Project report}}\par}
+    \end{flushleft}
+    \vspace{\fill}
+    \vspace{-6ex}
+    \begin{table}[!b]
+      \centering
+      \normalsize
+      \renewcommand{\arraystretch}{1.5}%
+      \begin{tabularx}{\linewidth}{@{}p{0.32\linewidth}X@{}}
+        \multicolumn{2}{@{}l@{}}{%
+          \textcolor{gray!75!black}{\rule{\linewidth}{0.1mm}}} \\
+        \MCIText{Verfasst von}{Author(s)} & \Student@Name \\
+        \MCIText{Matrikelnummer(n)}{Student ID(s)} & \Global@StudentID \\
+        \MCIText{Betreuung}{Supervisor} & \Report@Supervisor@Name \\
+        \ifthenelse{\equal{\Report@Group}{unset}}{}{%
+          \MCIText{Gruppe}{Group} & \Report@Group \\}
+        \MCIText{Abgabedatum}{Submission date} & \MCISubmissionDate \\
+      \end{tabularx}
+    \end{table}
   \end{titlepage}
   \restoregeometry}
 \RenewDocumentCommand{\TableOfContents}{}{%

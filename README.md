@@ -76,6 +76,7 @@ If a build still fails, open **View > Output** and select **LaTeX Workshop** for
 | `references.bib` | Bibliographic records |
 | `figures/` | Figures, preferably vector PDFs for diagrams |
 | `data/` | Measurement data and associated documentation |
+| `code/` | Example Python/C++ source files used by the report/thesis appendix |
 | `preamble.tex` | Additional packages and document-specific settings |
 | `mci-template.sty` | Template typography, helper commands and class compatibility fixes |
 | `mcidoc.cls` | Original class; customize through the other files |
@@ -92,13 +93,14 @@ The bundled `mcidoc.cls` is unchanged. The class supplies the document modes, KO
 | --- | --- |
 | Typography | Retain the class's Gudea body font, native heading/monospaced fonts, 1.5 line spacing and small captions with bold labels. Keep template body margins of 28 mm left and 25 mm right/top/bottom, plus protection against isolated lines. Unicode punctuation mapping supports the native T1 fonts. |
 | Thesis opening pages | Retain the creator's cover and native declaration/abstract appearance. Add centered Roman page numbers. Abstract selection remains German + English for `DE`, and English only for `EN`. |
-| Report cover | Replace the native cover with a bilingual layout for title, course, cohort, report type, author(s), student ID(s), supervisor, optional group and submission date. Add the optional `MCISummary` environment. |
+| Report cover | Follow the creator's blue title, cover spacing and bottom metadata-block arrangement. Retain the template's German/English field names, course/cohort order, report type, optional group and submission date. Add the optional `MCISummary` environment. |
 | Numbering and order | Use an unnumbered cover, Roman front matter and main text starting at Arabic 1. Move figure/table lists from the native position after the contents to after the bibliography. Continue the Roman sequence through lists, symbols and appendix with `\MCIPrintBackMatter`. |
 | Headers and footers | Configure chapter/section running headings, author name and page number; truncate long headings and names to fit. |
 | Language | Apply the configured document language and decimal formatting consistently. Add `\MCIText{Deutsch}{English}`; source prose and sample headings still need translation. |
 | Bibliography | Load `biblatex` with Biber and IEEE numeric references in citation order. Print the bibliography explicitly in `main.tex` and disable the thesis class's automatic bibliography to avoid duplicate output. |
 | Citations and quotations | Add `\mcicite` with superscript citations by default, `\mciquote` for short quotations and `mcilongquote` for longer quotations. |
 | References and captions | Add `\figref`, `\tabref` and `\eqnref`, abbreviated reference labels and figure/table lists in the contents. Retain the class's placement of table captions above tables and figure captions below figures. |
+| Code examples | Use the class's existing `listings` package and `mainStyle`. Add Python/C++ source files and appendix examples with captions and cross-references; document external-file, embedded and inline code. |
 | Writing options | Add `\offen{...}` for draft placeholders and `mcimethods` for methods text. `\MCIBiosciencetrue` selects baseline citation brackets and ragged-right methods; course-specific citation styles and prose conventions still require the appropriate content/settings. |
 
 These formatting choices are starter defaults, not additional requirements imposed by `mcidoc`. The report and thesis copies of `mci-template.sty` differ and belong with their respective folders.
@@ -160,6 +162,34 @@ Use `\figref{label}`, `\tabref{label}` and `\eqnref{label}` for consistent refer
 ```
 
 Table captions go above the table; figure captions go below the figure. Use `\qty{12.3}{\volt}` and `\unit{\volt}` for quantities and units. The worked examples demonstrate these commands, an uncertainty calculation and a grayscale plot.
+
+## Source-code listings
+
+`mcidoc` already loads `listings` and selects its `mainStyle`, which supplies syntax highlighting, line numbers, a frame and captions above the code. The appendix demonstrates Python and C++ using the example source files in `code/`. Both programs print `80.0 ohm`; their inputs are illustrative, not measurements. LaTeX displays the files without executing them, so a Python interpreter or C++ compiler is not needed to build the document.
+
+Include an external file with a language, caption and label:
+
+```latex
+\lstinputlisting[
+  language=Python,
+  caption={Resistance calculation},
+  label={lst:resistance}
+]{code/resistance.py}
+```
+
+Use `language=C++` for C++, or select another language supported by `listings`. The appendix uses `float=htbp` to keep each short example together; omit that option for long listings that should break across pages. Reference the result with `Listing~\ref{lst:resistance}`. The supplied appendix uses `\MCIText{Deutsch}{English}` for bilingual captions.
+
+For short code embedded directly in a `.tex` file:
+
+```latex
+\begin{lstlisting}[language=Python,caption={Resistance calculation},label={lst:inline}]
+voltage_v = 12.0
+current_a = 0.150
+print(voltage_v / current_a)
+\end{lstlisting}
+```
+
+Use `\lstinline[language=Python]|voltage_v / current_a|` for inline code. An optional `\lstlistoflistings` can be placed with the other back-matter lists. Replace the demonstration files with the code relevant to the submission and cite any external code.
 
 ## Structure and options
 
